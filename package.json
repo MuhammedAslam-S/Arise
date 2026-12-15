@@ -34,5 +34,6 @@
     "typecheck": "tsc --noEmit"
   },
   "private": true,
-  "description": "Arise: a to-do list and routine planner for iOS and Android."
+  "description": "Arise: a to-do list and routine planner for iOS and Android.",
+  "license": "MIT"
 }

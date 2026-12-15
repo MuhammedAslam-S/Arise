@@ -73,3 +73,7 @@ src/
   utils/             Date helpers
 docs/screenshots/    Images used in this README
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Muhammed Aslam S
