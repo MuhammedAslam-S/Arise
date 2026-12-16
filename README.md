@@ -42,7 +42,7 @@ A to-do list and routine planner for iOS and Android. Adding, completing, editin
 
 Download the latest `.apk` from [Releases](https://github.com/MuhammedAslam-S/Arise/releases) on your phone and open it. Android will ask you to allow installs from your browser or file manager the first time.
 
-New releases are built by GitHub Actions: push a tag such as `v1.0.1` and the APK is attached to a new release.
+New releases are built by GitHub Actions: push a tag such as `v1.0.1`, or run the **Android APK** workflow from the Actions tab with a version, and the APK is attached to a new release.
 
 ## Getting started
 

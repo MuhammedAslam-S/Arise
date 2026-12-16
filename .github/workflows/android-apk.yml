@@ -4,6 +4,10 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag to create, for example v1.0.1'
+        required: true
 
 permissions:
   contents: write
@@ -13,6 +17,8 @@ jobs:
     name: Build APK
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      VERSION: ${{ inputs.version || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
 
@@ -40,7 +46,7 @@ jobs:
 
       - name: Rename APK
         run: |
-          NAME="Arise-${GITHUB_REF_NAME}.apk"
+          NAME="Arise-${VERSION}.apk"
           cp android/app/build/outputs/apk/release/app-release.apk "$NAME"
           echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
 
@@ -50,10 +56,10 @@ jobs:
           path: ${{ env.APK_NAME }}
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "$APK_NAME" \
-            --title "Arise $GITHUB_REF_NAME" \
-            --notes "Android APK for Arise $GITHUB_REF_NAME. Download the .apk below on your phone and open it to install."
+          gh release create "$VERSION" "$APK_NAME" \
+            --target "$GITHUB_SHA" \
+            --title "Arise $VERSION" \
+            --notes "Android APK for Arise $VERSION. Download the .apk below on your phone and open it to install."
