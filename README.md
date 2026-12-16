@@ -38,6 +38,12 @@ A to-do list and routine planner for iOS and Android. Adding, completing, editin
 - Everything is saved on the device and still there when you reopen the app.
 - Accessible labels, large touch targets, haptic feedback and smooth animations.
 
+## Install on Android
+
+Download the latest `.apk` from [Releases](https://github.com/MuhammedAslam-S/Arise/releases) on your phone and open it. Android will ask you to allow installs from your browser or file manager the first time.
+
+New releases are built by GitHub Actions: push a tag such as `v1.0.1` and the APK is attached to a new release.
+
 ## Getting started
 
 Requirements: [Node.js](https://nodejs.org) 20 or newer, and the **Expo Go** app on your phone ([iOS](https://apps.apple.com/app/expo-go/id982107779) / [Android](https://play.google.com/store/apps/details?id=host.exp.exponent)).

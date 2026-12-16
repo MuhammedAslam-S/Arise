@@ -10,6 +10,8 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.muhammedaslam.arise",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#5B5BF0",
         "foregroundImage": "./assets/android-icon-foreground.png",
