@@ -11,7 +11,7 @@ import { PressableScale, Segmented, haptic } from './src/components/ui';
 import { RoutineDetailScreen } from './src/screens/RoutineDetailScreen';
 import { RoutineEditorScreen } from './src/screens/RoutineEditorScreen';
 import { RoutineFormScreen } from './src/screens/RoutineFormScreen';
-import { RoutinesScreen } from './src/screens/RoutinesScreen';
+import { RoutinesScreen, daysSummary } from './src/screens/RoutinesScreen';
 import { ListMode, TaskHandlers, TasksScreen, useListData } from './src/screens/TasksScreen';
 import { ActionMenu, ActionSheet } from './src/sheets/ActionSheet';
 import { EditTaskSheet } from './src/sheets/EditTaskSheet';
@@ -138,6 +138,21 @@ function Main() {
     [state.routines, state.completions, dispatch, toast],
   );
 
+  const routineMenu = useCallback(
+    (r: Routine) =>
+      setMenu({
+        title: `${r.emoji} ${r.name}`,
+        subtitle: `${r.durationDays}-day routine · ${daysSummary(r)}`,
+        actions: [
+          { label: 'View progress', icon: 'stats-chart-outline', onPress: () => push({ name: 'routine', id: r.id }) },
+          { label: 'Edit tasks', icon: 'list-outline', onPress: () => push({ name: 'editor', id: r.id }) },
+          { label: 'Edit details', icon: 'create-outline', onPress: () => push({ name: 'form', id: r.id }) },
+          { label: 'Delete routine', icon: 'trash-outline', destructive: true, onPress: () => deleteRoutine(r) },
+        ],
+      }),
+    [push, deleteRoutine],
+  );
+
   const handlers: TaskHandlers = useMemo(
     () => ({
       onToggleTask: (task) => dispatch({ type: 'toggleTask', id: task.id }),
@@ -241,7 +256,7 @@ function Main() {
         }
       >
         {screen ?? (
-          <TabContent tab={tab} setTab={setTab} handlers={handlers} onOpenRoutine={(r) => push({ name: 'routine', id: r.id })} onCreateRoutine={() => push({ name: 'form', id: null })} />
+          <TabContent tab={tab} setTab={setTab} handlers={handlers} onOpenRoutine={(r) => push({ name: 'routine', id: r.id })} onRoutineMenu={routineMenu} onCreateRoutine={() => push({ name: 'form', id: null })} />
         )}
       </Animated.View>
 
@@ -287,12 +302,14 @@ function TabContent({
   setTab,
   handlers,
   onOpenRoutine,
+  onRoutineMenu,
   onCreateRoutine,
 }: {
   tab: Tab;
   setTab: (t: Tab) => void;
   handlers: TaskHandlers;
   onOpenRoutine: (r: Routine) => void;
+  onRoutineMenu: (r: Routine) => void;
   onCreateRoutine: () => void;
 }) {
   const { state, dispatch, today } = useStore();
@@ -324,7 +341,7 @@ function TabContent({
   return (
     <Animated.View key={tab} entering={FadeIn.duration(200)} style={{ flex: 1 }}>
       {tab === 'routines' ? (
-        <RoutinesScreen header={<View style={{ marginHorizontal: -16 }}>{header}</View>} onOpen={onOpenRoutine} onCreate={onCreateRoutine} />
+        <RoutinesScreen header={<View style={{ marginHorizontal: -16 }}>{header}</View>} onOpen={onOpenRoutine} onMenu={onRoutineMenu} onCreate={onCreateRoutine} />
       ) : (
         <TasksScreen mode={tab} handlers={handlers} header={header} />
       )}

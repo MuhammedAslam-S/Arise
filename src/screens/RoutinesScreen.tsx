@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { EmptyState } from '../components/EmptyState';
 import { DayStrip, ProgressBar, WeekGrid } from '../components/RoutineVisuals';
-import { PressableScale, SecondaryButton } from '../components/ui';
+import { PressableScale, SecondaryButton, haptic } from '../components/ui';
 import { computeStats, totalTaskCount } from '../store/routineLogic';
 import { useStore } from '../store/store';
 import type { Routine } from '../store/types';
@@ -22,10 +22,12 @@ export function daysSummary(r: Routine) {
 export function RoutinesScreen({
   header,
   onOpen,
+  onMenu,
   onCreate,
 }: {
   header: React.ReactElement;
   onOpen: (r: Routine) => void;
+  onMenu: (r: Routine) => void;
   onCreate: () => void;
 }) {
   const t = useTheme();
@@ -63,8 +65,18 @@ export function RoutinesScreen({
           <Animated.View key={r.id} entering={FadeInDown.delay(idx * 40).duration(260)}>
             <PressableScale
               onPress={() => onOpen(r)}
+              onLongPress={() => {
+                haptic.light();
+                onMenu(r);
+              }}
+              delayLongPress={350}
               accessibilityRole="button"
               accessibilityLabel={`${r.name}. ${sub}. ${progressLabel}. ${s.currentStreak} day streak`}
+              accessibilityHint="Opens progress. Touch and hold for more options."
+              accessibilityActions={[{ name: 'longpress', label: 'More options' }]}
+              onAccessibilityAction={(e) => {
+                if (e.nativeEvent.actionName === 'longpress') onMenu(r);
+              }}
               style={[styles.card, { backgroundColor: t.card, ...(t.shadow as object) }, s.status === 'finished' && { opacity: 0.7 }]}
             >
               <View style={styles.cardHead}>
